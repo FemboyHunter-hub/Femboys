@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleeping in the Clouds</title>
+    <style>
+        :root {
+            --night-sky: #dcd6f7;
+            --cloud-soft: #ffffff;
+            --cinna-white: #ffffff;
+            --cinna-blush: #ffc1e3;
+            --sleepy-blue: #9eb5da;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #dcd6f7, #f4eeff);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+        }
+
+        /* Moving Background Clouds */
+        .cloud-bg {
+            position: absolute;
+            background: var(--cloud-soft);
+            border-radius: 100px;
+            opacity: 0.6;
+            animation: drift linear infinite;
+            z-index: 0;
+        }
+
+        .cloud-bg::after, .cloud-bg::before {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud-bg::after { width: 50%; height: 100%; top: -40%; left: 15%; }
+        .cloud-bg::before { width: 40%; height: 80%; top: -30%; right: 15%; }
+
+        @keyframes drift {
+            from { transform: translateX(-20vw); }
+            to { transform: translateX(110vw); }
+        }
+
+        /* The Main Sleeping Cloud */
+        .main-cloud {
+            position: relative;
+            width: 250px;
+            height: 80px;
+            background: white;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(158, 181, 218, 0.3);
+            display: flex;
+            justify-content: center;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* The Sleeping Character */
+        .cinnamoroll {
+            position: absolute;
+            bottom: 40px;
+            width: 120px;
+            height: 75px;
+            background: var(--cinna-white);
+            border-radius: 60px 60px 40px 40px;
+        }
+
+        /* Floppy Resting Ears */
+        .ear {
+            position: absolute;
+            width: 90px;
+            height: 45px;
+            background: var(--cinna-white);
+            border-radius: 50px;
+            top: 20px;
+            z-index: -1;
+        }
+        .ear.left { left: -60px; transform: rotate(-15deg); }
+        .ear.right { right: -60px; transform: rotate(15deg); }
+
+        /* Sleeping Eyes (Closed) */
+        .eye-closed {
+            position: absolute;
+            width: 12px;
+            height: 6px;
+            border-bottom: 3px solid var(--sleepy-blue);
+            border-radius: 0 0 10px 10px;
+            top: 40px;
+        }
+        .eye-closed.left { left: 35px; }
+        .eye-closed.right { right: 35px; }
+
+        /* Pink Blushed Cheeks */
+        .blush {
+            position: absolute;
+            width: 15px;
+            height: 8px;
+            background: var(--cinna-blush);
+            border-radius: 50%;
+            top: 50px;
+            opacity: 0.5;
+        }
+        .blush.left { left: 20px; }
+        .blush.right { right: 20px; }
+
+        /* Floating Zzz's */
+        .zzz-container {
+            position: absolute;
+            top: -40px;
+            right: -20px;
+        }
+
+        .z {
+            position: absolute;
+            color: var(--sleepy-blue);
+            font-weight: bold;
+            opacity: 0;
+            animation: sleepText 3s linear infinite;
+        }
+
+        @keyframes sleepText {
+            0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translate(20px, -40px) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            position: absolute;
+            bottom: 60px;
+            color: #8fa7cc;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cloud-bg" style="width: 150px; height: 50px; top: 15%; left: 10%; animation-duration: 25s;"></div>
+    <div class="cloud-bg" style="width: 200px; height: 60px; top: 60%; left: -10%; animation-duration: 35s; animation-delay: -5s;"></div>
+    <div class="cloud-bg" style="width: 120px; height: 40px; top: 30%; right: 10%; animation-duration: 20s;"></div>
+
+    <div class="main-cloud">
+        <div class="cinnamoroll">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="eye-closed left"></div>
+            <div class="eye-closed right"></div>
+            <div class="blush left"></div>
+            <div class="blush right"></div>
+            
+            <div class="zzz-container">
+                <div class="z" style="animation-delay: 0s;">Z</div>
+                <div class="z" style="animation-delay: 1s; left: 15px;">z</div>
+                <div class="z" style="animation-delay: 2s; left: 30px;">z</div>
+            </div>
+        </div>
+    </div>
+
+    <h1>sweet dreams...</h1>
+
+</body>
+  </html>
